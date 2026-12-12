@@ -3,49 +3,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lily 的个人主页</title>
-<link rel="stylesheet" href="style.css">
+<title>Lily | 清澜环保 · 污水处理工程</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0f14;color:#e6edf3;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 80px}
+.hero{position:relative;height:70vh;min-height:500px;display:flex;align-items:flex-end;overflow:hidden;border-radius:0 0 28px 28px}
+.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hero .slide.active{opacity:.5}
+.hero-mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,20,.2) 0%,rgba(11,15,20,.85) 80%,#0b0f14 100%)}
+.hero-text{position:relative;z-index:2;padding:0 0 44px;width:100%}
+.badge{display:inline-block;background:#1f6feb22;border:1px solid #1f6feb66;color:#79c0ff;padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:1px;margin-bottom:18px}
+.hero h1{font-size:44px;line-height:1.2;margin-bottom:12px}
+.hero h1 span{color:#58a6ff}
+.hero p{color:#adbac7;font-size:16px;max-width:560px}
+.dots{position:absolute;bottom:20px;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:10px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff44;cursor:pointer}
+.dots i.active{background:#58a6ff;width:24px;border-radius:5px}
+nav{display:flex;gap:10px;justify-content:center;margin:30px 0 38px;flex-wrap:wrap}
+nav a{color:#c9d1d9;text-decoration:none;padding:8px 18px;border:1px solid #30363d;border-radius:999px;font-size:14px;transition:.2s}
+nav a:hover{border-color:#58a6ff;color:#58a6ff}
+.card{background:#11171f;border:1px solid #21262d;border-radius:18px;padding:28px;margin-bottom:22px}
+.card h2{font-size:22px;color:#58a6ff;margin-bottom:14px}
+.card p{color:#adbac7;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:10px}
+.proj{background:#0d131a;border:1px solid #21262d;border-radius:14px;overflow:hidden;transition:.25s}
+.proj:hover{transform:translateY(-4px);border-color:#1f6feb66}
+.proj img{width:100%;height:170px;object-fit:cover}
+.proj .info{padding:16px}
+.proj .info h3{font-size:16px;margin-bottom:6px}
+.proj .info p{font-size:13px;color:#8b949e}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font-size:12px;color:#79c0ff;background:#1f6feb18;padding:4px 10px;border-radius:6px}
+/* 品牌区 */
+.brand{background:linear-gradient(135deg,#0d1b2a 0%,#11171f 60%);border:1px solid #1f6feb44}
+.brand-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.logo{width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,#1f6feb,#2ea043);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 20px #1f6feb33}
+.brand-name{font-size:26px;font-weight:700;letter-spacing:2px}
+.brand-name small{display:block;font-size:12px;letter-spacing:3px;color:#8b949e;font-weight:400;margin-top:4px}
+.slogan{font-size:15px;color:#79c0ff;border-left:3px solid #2ea043;padding-left:12px;margin-bottom:20px}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.bitem{background:#0d131a;border:1px solid #21262d;border-radius:12px;padding:16px}
+.bitem b{display:block;font-size:14px;color:#e6edf3;margin-bottom:6px}
+.bitem span{font-size:13px;color:#8b949e}
+/* 流程图 */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;margin-top:8px}
+.step{flex:1 1 130px;min-width:120px;background:#0d131a;border:1px solid #30363d;border-radius:12px;padding:16px 12px;text-align:center;margin:8px 0}
+.step b{display:block;font-size:15px;margin-bottom:6px}
+.step em{font-style:normal;font-size:12px;color:#8b949e}
+.step .num{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;margin-bottom:8px}
+.arrow{display:flex;align-items:center;color:#1f6feb;font-size:20px;padding:0 6px}
+.flow-note{margin-top:16px;font-size:13px;color:#8b949e;border-left:3px solid #1f6feb;padding-left:12px}
+.contact{text-align:center}
+.contact a{color:#58a6ff;text-decoration:none;word-break:break-all}
+footer{text-align:center;color:#484f58;font-size:13px;margin-top:40px}
+@media(max-width:640px){.hero h1{font-size:32px}.hero{min-height:420px}.arrow{display:none}.step{margin:6px 0}}
+</style>
 </head>
 <body>
 <div class="wrap">
-
   <header class="hero">
-    <div class="avatar">L</div>
-    <h1>你好，我是 Lily</h1>
-    <p class="sub">在这里记录我的学习、作品和生活碎片。</p>
-    <div class="links">
-      <a href="#about">关于我</a>
-      <a href="#work">作品</a>
-      <a href="#contact">联系</a>
+    <img class="slide active" src="photo1.jpg" alt="国家大学科技园">
+    <img class="slide" src="photo7.jpg" alt="UASB厌氧反应器">
+    <img class="slide" src="photo9.jpg" alt="曝气沉淀池">
+    <div class="hero-mask"></div>
+    <div class="hero-text">
+      <span class="badge">污水处理工程 · 现场落地</span>
+      <h1>你好，我是 <span>Lily</span></h1>
+      <p>污水处理工程技术人员，专注 UASB 厌氧、生化处理与环保工程落地。<br>把每一方污水，变成达标的清水。</p>
     </div>
+    <div class="dots"><i class="active"></i><i></i><i></i></div>
   </header>
+
+  <nav>
+    <a href="#brand">清澜环保</a>
+    <a href="#about">关于我</a>
+    <a href="#flow">工艺流程</a>
+    <a href="#works">作品与项目</a>
+    <a href="#contact">联系</a>
+  </nav>
+
+  <section id="brand" class="card brand">
+    <div class="brand-top">
+      <div class="logo">💧</div>
+      <div class="brand-name">清澜环保<small>QINGLAN ENVIRONMENTAL</small></div>
+    </div>
+    <p class="slogan">清流致远 · 澜净山川 —— 让每一滴水回到该有的样子</p>
+    <div class="brand-grid">
+      <div class="bitem"><b>核心方向</b><span>高浓度有机废水治理<br>工业园区分质处理</span></div>
+      <div class="bitem"><b>工艺专长</b><span>UASB 厌氧 + 好氧生化<br>沉淀气浮深度处理</span></div>
+      <div class="bitem"><b>服务范围</b><span>工艺设计 · 设备施工<br>调试投运 · 运维培训</span></div>
+      <div class="bitem"><b>工程理念</b><span>不做纸面参数<br>只做稳定运行的现场</span></div>
+    </div>
+  </section>
 
   <section id="about" class="card">
     <h2>关于我</h2>
-    <p>一句话介绍你自己：比如来自哪里、在读什么专业、对什么事情特别有兴趣。</p>
-    <p>第二段可以写你最近在忙什么、想成为什么样的人、或者你的一个小目标。</p>
+    <p>一名扎根一线的污水处理工程技术人员，做过方案、盯过施工、也守过调试。</p>
+    <p>擅长 UASB 厌氧反应器、好氧生化、沉淀与气浮等工艺落地，熟悉从土建配合、设备管道安装到系统调试投运的完整链路。</p>
+    <div class="tags"><span>UASB 厌氧</span><span>好氧生化</span><span>沉淀气浮</span><span>系统调试</span><span>环保工程</span></div>
   </section>
 
-  <section id="work" class="card">
+  <section id="flow" class="card">
+    <h2>典型工艺流程图</h2>
+    <div class="flow">
+      <div class="step"><span class="num">1</span><b>格栅调节</b><em>拦截杂物<br>均质均量</em></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">2</span><b>UASB 厌氧</b><em>降解高浓度<br>有机污染物</em></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">3</span><b>好氧生化</b><em>曝气氧化<br>去除 BOD/COD</em></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">4</span><b>二沉池</b><em>泥水分离<br>污泥回流</em></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">5</span><b>深度处理</b><em>气浮/过滤<br>脱色除磷</em></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">6</span><b>达标排放</b><em>在线监测<br>稳定出水</em></div>
+    </div>
+    <div class="flow-note">厌氧段产生的沼气经水封、脱硫后回收利用；剩余污泥浓缩脱水外运，全过程按排放标准在线监控。</div>
+  </section>
+
+  <section id="works" class="card">
     <h2>作品与项目</h2>
-    <div class="item">
-      <h3>项目一的名称</h3>
-      <p>一句话说明这个项目做了什么、你负责哪部分。</p>
-    </div>
-    <div class="item">
-      <h3>项目二的名称</h3>
-      <p>一句话说明这个项目做了什么、你负责哪部分。</p>
+    <div class="grid">
+      <div class="proj">
+        <img src="photo2.jpg" alt="UASB厌氧塔施工">
+        <div class="info"><h3>UASB 厌氧+好氧组合处理工程</h3><p>大型 UASB 厌氧塔配合多级生化沉淀池，完成设备安装、管道对接与系统调试投运。</p></div>
+      </div>
+      <div class="proj">
+        <img src="photo8.jpg" alt="曝气沉淀池出水">
+        <div class="info"><h3>山区食品/养殖废水治理</h3><p>依山建站，曝气池翻涌、沉淀池出水稳定，应对雨季与高负荷冲击。</p></div>
+      </div>
+      <div class="proj">
+        <img src="photo10.jpg" alt="园区处理站全景">
+        <div class="info"><h3>园区工业废水处理站建设</h3><p>覆盖工艺设计、施工跟场、运维培训全周期，从研发到现场落地。</p></div>
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="card">
+  <section id="contact" class="card contact">
     <h2>联系我</h2>
-    <p>邮箱：your.email@example.com</p>
-    <p>GitHub：<a href="https://github.com/Lily390853">@Lily390853</a></p>
+    <p>环保工程合作 / 工艺咨询，欢迎交流</p>
+    <p style="margin-top:12px">
+      <a href="mailto:799193442@qq.com">799193442@qq.com</a><br><br>
+      <a href="https://github.com/Lily390853" target="_blank">GitHub @Lily390853</a>
+    </p>
   </section>
 
-  <footer>© 2026 Lily · 由 GitHub Pages 提供托管</footer>
-
+  <footer>© 2026 Lily · 清澜环保 · 部署于 GitHub Pages</footer>
 </div>
+<script>
+const slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.dots i');let i=0;
+setInterval(()=>{slides[i].classList.remove('active');dots[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active');dots[i].classList.add('active')},4000);
+</script>
 </body>
 </html>
